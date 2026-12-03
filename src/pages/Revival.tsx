@@ -4,7 +4,6 @@ import { getBoard, getFeaturedCampaign, listCampaigns } from '../lib/api';
 import { CampaignCardSkeleton } from '../components/CampaignCard';
 import { Countdown } from '../components/Countdown';
 import { Artwork } from '../components/Artwork';
-import { DemoBadge } from '../components/Badges';
 import { Empty, ErrorState, Skel } from '../components/States';
 import { date, int, sol } from '../lib/format';
 import { explorerTx } from '../config';
@@ -32,7 +31,6 @@ export default function Revival() {
                   <h1 className="h1">{c.name}</h1>
                   <p className="lead">{c.summary}</p>
                 </div>
-                {c.is_demo && <span className="badge badge-demo" style={{ color: 'var(--dark-muted)' }}>Demo campaign</span>}
               </div>
               <div className="three-col" style={{ borderTop: '1px solid var(--dark-line)', paddingTop: 28 }}>
                 <div><div className="stat-label">Campaign pool</div><div className="stat-value num" style={{ fontSize: 44 }}>{sol(c.pool_sol, 2)}<small>SOL</small></div><p className="xs muted mt-8">Grows with every platform fee during the campaign.</p></div>
@@ -61,7 +59,7 @@ export default function Revival() {
                       <td className="muted">{r.rank}</td>
                       <td><Link to={`/collections/${r.slug}`} className="row" style={{ gap: 12, flexWrap: 'nowrap' }}>
                         <span style={{ width: 36, height: 36, borderRadius: 6, overflow: 'hidden', flex: 'none' }}><Artwork style={r.art_style} seed={r.art_seed} palette={r.art_palette} coverUrl={r.cover_url} /></span>
-                        <span style={{ fontWeight: 500 }}>{r.name}</span>{r.is_demo && <DemoBadge />}</Link></td>
+                        <span style={{ fontWeight: 500 }}>{r.name}</span></Link></td>
                       <td className="r">{int(r.new_holders)}</td>
                       <td className="r">{sol(r.volume_sol)} SOL</td>
                       <td className="r" style={{ fontWeight: 600 }}>{int(r.score)}</td>
@@ -103,7 +101,7 @@ export default function Revival() {
                     <td>{k.winner_slug ? <Link className="link" to={`/collections/${k.winner_slug}`}>{k.winner_name}</Link> : '—'}</td>
                     <td className="r">{sol(k.settled_pool_sol ?? k.pool_sol, 2)} SOL</td>
                     <td className="r">{k.nfts_burned != null ? int(k.nfts_burned) : '—'}</td>
-                    <td className="r">{k.settlement_tx ? <a className="link" href={explorerTx(k.settlement_tx)} target="_blank" rel="noreferrer">Transaction</a> : <span className="xs muted">{k.is_demo ? 'Demo record' : 'Pending'}</span>}</td>
+                    <td className="r">{k.settlement_tx ? <a className="link" href={explorerTx(k.settlement_tx)} target="_blank" rel="noreferrer">Transaction</a> : <span className="xs muted">Pending</span>}</td>
                   </tr>
                 ))}</tbody>
               </table>

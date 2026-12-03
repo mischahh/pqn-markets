@@ -19,8 +19,5 @@ export function SecurityBadges({ c, showUnsigned = true }: { c: Pick<Collection,
   );
 }
 
-export function DemoBadge() {
-  return <span className="badge badge-demo" title="Sample data for the Devnet preview">Demo</span>;
-}
 
 export function MintStatusText({ status }: { status: MintStatus }) { return <>{MINT_LABEL[status]}</>; }

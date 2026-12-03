@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useQuery, invalidate } from '../lib/useQuery';
 import { getBoard, getCollection, getSettings, invokeFunction, listCampaigns } from '../lib/api';
 import { Artwork } from '../components/Artwork';
-import { DemoBadge, MintBadge, SecurityBadges } from '../components/Badges';
+import { MintBadge, SecurityBadges } from '../components/Badges';
 import { Alert, Empty, ErrorState, Skel } from '../components/States';
 import { Countdown } from '../components/Countdown';
 import { External, Shield, Signed } from '../components/Icons';
@@ -209,7 +209,7 @@ export default function CollectionPage() {
       <div className="page-head" style={{ paddingBottom: 24 }}>
         <nav className="crumbs" aria-label="Breadcrumb"><Link to="/explore">Explore</Link><span aria-hidden>/</span><span>{c.name}</span></nav>
         <div className="col-title">
-          <div className="row"><MintBadge status={c.mint_status} /><SecurityBadges c={c} />{c.is_demo && <DemoBadge />}</div>
+          <div className="row"><MintBadge status={c.mint_status} /><SecurityBadges c={c} /></div>
           <h1 className="h1">{c.name}</h1>
           <p className="muted">by <strong style={{ color: 'var(--text)', fontWeight: 500 }}>{c.creator_name}</strong> · <span className="mono">{shortAddr(c.creator_wallet)}</span> · {c.symbol}</p>
         </div>

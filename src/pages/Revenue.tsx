@@ -1,8 +1,7 @@
 import { useQuery } from '../lib/useQuery';
 import { getCurrentEpoch, getEpochs, getRevenueEvents, getRevenueTotals, getSettings } from '../lib/api';
 import { AllocationBar, ALLOC } from '../components/AllocationBar';
-import { ErrorState, Skel } from '../components/States';
-import { DemoBadge } from '../components/Badges';
+import { Empty, ErrorState, Skel } from '../components/States';
 import { Link } from 'react-router-dom';
 import { bps, date, dateTime, sol } from '../lib/format';
 import { explorerAddr, explorerTx } from '../config';
@@ -57,7 +56,7 @@ export default function Revenue() {
       <div className="two-col mt-48" style={{ gridTemplateColumns: 'minmax(0, 1.5fr) minmax(0, 1fr)', alignItems: 'start', gap: 40 }}>
         <section>
           <h2 className="h3" style={{ marginBottom: 16 }}>Recent revenue</h2>
-          {events.error ? <ErrorState error={events.error} onRetry={events.reload} /> : !events.data ? <Skel h={300} /> : (
+          {events.error ? <ErrorState error={events.error} onRetry={events.reload} /> : !events.data ? <Skel h={300} /> : events.data.length === 0 ? <Empty title="No revenue yet" body="Platform fees appear here with their transaction as soon as the first NFT is minted." /> : (
             <div className="panel table-wrap">
               <table className="table num">
                 <thead><tr><th>Time</th><th>Source</th><th>Collection</th><th className="r">Amount</th><th className="r">Proof</th></tr></thead>
@@ -67,7 +66,7 @@ export default function Revenue() {
                     <td>{SOURCE[e.source]}</td>
                     <td>{e.pqn_collections ? <Link className="link" to={`/collections/${e.pqn_collections.slug}`}>{e.pqn_collections.name}</Link> : '—'}</td>
                     <td className="r">{sol(e.amount_sol, 4)} SOL</td>
-                    <td className="r">{e.tx_signature ? <a className="link" href={explorerTx(e.tx_signature)} target="_blank" rel="noreferrer">Tx</a> : e.is_demo ? <DemoBadge /> : '—'}</td>
+                    <td className="r">{e.tx_signature ? <a className="link" href={explorerTx(e.tx_signature)} target="_blank" rel="noreferrer">Tx</a> : '—'}</td>
                   </tr>
                 ))}</tbody>
               </table>
