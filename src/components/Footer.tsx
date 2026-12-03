@@ -30,7 +30,7 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} PQN Markets</span>
-          <span>Running on Solana Devnet. Nothing on this site is financial advice.</span>
+          <span>Nothing on this site is financial advice.</span>
         </div>
       </div>
     </footer>

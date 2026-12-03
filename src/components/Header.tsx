@@ -45,7 +45,7 @@ export function WalletButton({ compact = false }: { compact?: boolean }) {
       {open && (
         <div className="menu-pop right" role="menu">
           <div style={{ padding: '10px 12px' }}>
-            <div className="xs muted">{w.walletName} · Devnet</div>
+            <div className="xs muted">{w.walletName} · Solana Devnet</div>
             <div className="mono xs" style={{ marginTop: 4 }}>{w.address}</div>
           </div>
           <button className="menu-item" role="menuitem" onClick={() => { navigator.clipboard?.writeText(w.address!); setOpen(false); }}><strong>Copy address</strong></button>
@@ -74,9 +74,6 @@ export function Header() {
 
   return (
     <>
-      <div className="notice-bar">
-        <div className="container"><span className="dot" />Preview on Solana Devnet.<span className="notice-extra"> Listings marked Demo are sample data.</span> <Link to="/docs#devnet-preview">Learn more</Link></div>
-      </div>
       <header className={`site-header ${scrolled || mobile ? 'scrolled' : ''}`}>
         <div className="container">
           <Link to="/" className="wordmark" aria-label="PQN Markets home"><TowerMark className="wordmark-icon" /><b>PQN</b><span>Markets</span></Link>

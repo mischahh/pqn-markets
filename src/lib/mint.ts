@@ -25,7 +25,7 @@ export async function mintNfts(opts: {
   const conn = new web3.Connection(SOLANA_RPC, 'confirmed');
   const balance = await conn.getBalance(new web3.PublicKey(opts.wallet));
   if (balance < opts.priceLamports + opts.feeLamports + 5_000_000 * opts.quantity) {
-    throw new Error('Not enough Devnet SOL in this wallet. Get free Devnet SOL at faucet.solana.com and try again.');
+    throw new Error('Not enough SOL in this wallet on Devnet. You can top it up at faucet.solana.com.');
   }
   const p = opts.provider;
   const adapter = {

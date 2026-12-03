@@ -248,7 +248,7 @@ export default function Launch() {
         <div className="stack-lg" style={{ maxWidth: 640 }}>
           <span className="badge badge-ok" style={{ justifySelf: 'start' }}><Check />Launched</span>
           <h1 className="h1">{d.name} is live.</h1>
-          <p className="lead">Your collection is listed in Explore{d.campaign_opt_in ? ' and competing in the current Revival' : ''}. Every NFT minted from it is a real Metaplex Core NFT on Solana Devnet.</p>
+          <p className="lead">Your collection is listed in Explore{d.campaign_opt_in ? ' and competing in the current Revival' : ''}. Every NFT minted from it is a Metaplex Core NFT sent straight to the collector’s wallet.</p>
           <div className="panel panel-pad"><dl className="kv"><dt>Collection URL</dt><dd className="mono">/collections/{launched.slug}</dd><dt>Content root</dt><dd className="mono">{shortAddr(launched.root, 12)}</dd><dt>Status</dt><dd>Listed</dd></dl></div>
           <Alert kind="warn">Keep your key backup file safe. You need it to sign future updates to this collection.</Alert>
           <div className="row"><Link to={`/collections/${launched.slug}`} className="btn btn-primary">View collection</Link><Link to={`/verify?c=${launched.slug}`} className="btn btn-secondary">Verify signature</Link></div>

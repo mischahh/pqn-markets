@@ -36,7 +36,7 @@ export function WalletPicker() {
         </div>
         <div style={{ padding: '12px 20px 20px', display: 'grid', gap: 10 }}>
           {w.error && <div className="alert alert-err"><span /> <div>{w.error}</div></div>}
-          <p className="xs muted">This preview runs on Solana Devnet. Switch your wallet to Devnet before minting. Devnet SOL has no value.</p>
+          <p className="xs muted">PQN Markets runs on Solana Devnet. Set your wallet’s network to Devnet before minting.</p>
         </div>
       </div>
     </div>

@@ -101,14 +101,14 @@ function MintPanel({ c, onMinted }: { c: Collection; onMinted: () => void }) {
           </div>
           <button className="btn btn-primary btn-lg btn-block" onClick={mint} disabled={busy}>
             {busy && <span className="spinner" />}
-            {!w.address ? 'Connect wallet to mint' : phase === 'paying' ? 'Confirm in your wallet…' : phase === 'confirming' ? 'Confirming on Devnet…' : `Mint ${qty}`}
+            {!w.address ? 'Connect wallet to mint' : phase === 'paying' ? 'Confirm in your wallet…' : phase === 'confirming' ? 'Confirming…' : `Mint ${qty}`}
           </button>
           <div aria-live="polite">
             {phase === 'done' && sig && <Alert kind="ok">Minted {qty} NFT{qty > 1 ? 's' : ''} from {c.name} to your wallet. {assets.map((a, i) => <span key={a}><a href={explorerAddr(a)} target="_blank" rel="noreferrer">NFT {i + 1}</a> · </span>)}<a href={explorerTx(sig)} target="_blank" rel="noreferrer">Transaction</a></Alert>}
             {phase === 'confirming' && sig && <Alert>Payment sent. Recording your mint… <a href={explorerTx(sig)} target="_blank" rel="noreferrer">Transaction</a></Alert>}
             {phase === 'error' && err && <Alert kind="err">{err}{sig && <> <a href={explorerTx(sig)} target="_blank" rel="noreferrer">Transaction</a></>}</Alert>}
           </div>
-          <p className="xs muted">Up to {MAX_PER_TX} per transaction, {c.per_wallet_limit} per wallet. Each NFT is a Metaplex Core asset sent to your wallet on Solana Devnet. In Phantom, turn on Testnet mode to see it.</p>
+          <p className="xs muted">Up to {MAX_PER_TX} per transaction, {c.per_wallet_limit} per wallet. Each NFT is a Metaplex Core asset sent straight to your wallet. Network: Solana Devnet.</p>
         </>
       ) : c.review_status === 'pending' ? (
         <Alert kind="warn">This collection is waiting for review. Minting opens once it is listed.</Alert>

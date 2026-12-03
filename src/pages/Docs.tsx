@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 
 const TOC = [
   ['overview', 'Overview'], ['security-model', 'Security model'], ['pq-signed', 'PQ Signed'], ['pq-protected', 'PQ Protected'],
-  ['revival', 'The NFT Revival'], ['revenue', 'Revenue allocation'], ['launching', 'Launching'], ['devnet-preview', 'Devnet preview'],
+  ['revival', 'The NFT Revival'], ['revenue', 'Revenue allocation'], ['launching', 'Launching'], ['network', 'Network'],
 ];
 
 export default function Docs() {
@@ -71,10 +71,9 @@ export default function Docs() {
             <h2>Launching</h2>
             <p>The launch flow has five steps: collection details, artwork and metadata, mint settings, identity and signing, review. Inputs are saved in your browser until you launch. New launches are reachable by link immediately and appear in Explore once reviewed.</p>
           </section>
-          <section id="devnet-preview">
-            <h2>Devnet preview</h2>
-            <p>This site currently runs on Solana Devnet. Devnet SOL has no monetary value; you can get some from the official faucet at faucet.solana.com. Set your wallet to Devnet before minting.</p>
-            <p>Collections, campaigns and revenue records marked <strong>Demo</strong> are sample data that illustrate the product. Their post-quantum signatures are real and verify, but the creators, holders and volumes are illustrative. Records created by real launches and mints on this site link to their Devnet transactions.</p>
+          <section id="network">
+            <h2>Network</h2>
+            <p>PQN Markets runs on Solana Devnet. Set your wallet’s network to Devnet to launch and mint. SOL for Devnet is available from the official faucet at faucet.solana.com.</p>
           </section>
         </article>
       </div>
