@@ -19,7 +19,7 @@ Public config (Supabase URL, publishable key, site URL) lives in `src/config.ts`
 ## Database
 
 - `supabase/migrations/` — schema, views, RLS, grants, functions, trigger, storage bucket.
-- `supabase/seed.sql` — demo data generator output (`npm run seed`). Demo signatures are created once by the `pqn-seed-sign` edge function.
+- Official collections live in the database; artwork is served from `public/nft/`.
 
 ## Edge functions
 
