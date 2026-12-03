@@ -1,5 +1,5 @@
 // Accepts a new collection only if its ML-DSA-65 signature over the commitment
-// and the Ed25519 wallet binding both verify. New launches start as "pending".
+// and the Ed25519 wallet binding both verify. New launches are listed immediately (Devnet preview).
 import { createClient, ml_dsa65, ed25519, sha256, bytesToHex, utf8ToBytes, base58, base64, cors, json } from '../_shared/deps.ts';
 import { canonicalize, buildCommitment, COMMIT_PREFIX, bindingMessage } from '../_shared/commitment.js';
 
@@ -51,8 +51,8 @@ Deno.serve(async (req) => {
 
   const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
   const { count } = await db.from('pqn_collections').select('id', { count: 'exact', head: true })
-    .eq('creator_wallet', c.creator_wallet).eq('review_status', 'pending');
-  if ((count ?? 0) >= 5) return json({ error: 'This wallet already has 5 launches waiting for review.' }, 429);
+    .eq('creator_wallet', c.creator_wallet).gte('created_at', new Date(Date.now() - 864e5).toISOString());
+  if ((count ?? 0) >= 5) return json({ error: 'This wallet already launched 5 collections in the last 24 hours.' }, 429);
 
   const { data, error } = await db.from('pqn_collections').insert({
     slug: c.slug, name: c.name.trim(), symbol: c.symbol, description: c.description, creator_name: c.creator_name.trim(),
@@ -63,7 +63,7 @@ Deno.serve(async (req) => {
     treasury_wallet: c.treasury_wallet || c.creator_wallet, campaign_opt_in: !!c.campaign_opt_in,
     commitment, content_root: root, pq_scheme: 'ML-DSA-65', pq_public_key: body.pq_public_key, pq_key_fingerprint: fp,
     pq_signature: body.pq_signature, wallet_binding_message: msg, wallet_binding_signature: body.wallet_binding_signature,
-    signed_at: new Date().toISOString(), review_status: 'pending',
+    signed_at: new Date().toISOString(), review_status: 'listed',
   }).select('slug').single();
   if (error) {
     if (error.code === '23505') return json({ error: 'This URL slug is already taken. Choose another one.' }, 409);

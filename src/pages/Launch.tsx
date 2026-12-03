@@ -40,7 +40,7 @@ const toLocalInput = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() *
 const EMPTY: Draft = {
   name: '', slug: '', slugTouched: false, symbol: '', description: '', creator_name: '', website_url: '', x_url: '', discord_url: '',
   art_mode: 'generative', art_style: 'rings', art_seed: 4242, palette: 0, cover_url: '', cover_sha256: '', traits: ['Background', 'Composition'], metadata_uri: '',
-  mint_price_sol: '0.5', supply: '1000', per_wallet_limit: '5', mint_start: toLocalInput(new Date(Date.now() + 7 * 864e5)), treasury_wallet: '', campaign_opt_in: true,
+  mint_price_sol: '0.05', supply: '1000', per_wallet_limit: '5', mint_start: toLocalInput(new Date()), treasury_wallet: '', campaign_opt_in: true,
 };
 const slugify = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
 const isHttps = (v: string) => !v || /^https:\/\/[^\s]+\.[^\s]+$/.test(v);
@@ -70,7 +70,7 @@ function validate(d: Draft, step: number): Record<string, string> {
     if (!Number.isInteger(w) || w < 1 || w > 100) e.per_wallet_limit = 'Choose a limit from 1 to 100.';
     const t = new Date(d.mint_start).getTime();
     if (isNaN(t)) e.mint_start = 'Choose a date and time.';
-    else if (t < Date.now() - 60000) e.mint_start = 'The mint start must be in the future.';
+    else if (t < Date.now() - 7 * 864e5) e.mint_start = 'Choose today or a later date.';
     if (d.treasury_wallet && !isAddr(d.treasury_wallet)) e.treasury_wallet = 'This is not a valid Solana address.';
   }
   return e;
@@ -248,8 +248,8 @@ export default function Launch() {
         <div className="stack-lg" style={{ maxWidth: 640 }}>
           <span className="badge badge-ok" style={{ justifySelf: 'start' }}><Check />Launched</span>
           <h1 className="h1">{d.name} is live.</h1>
-          <p className="lead">Your collection page is reachable now. It appears in Explore and joins the Revival once it has been reviewed.</p>
-          <div className="panel panel-pad"><dl className="kv"><dt>Collection URL</dt><dd className="mono">/collections/{launched.slug}</dd><dt>Content root</dt><dd className="mono">{shortAddr(launched.root, 12)}</dd><dt>Status</dt><dd>Pending review</dd></dl></div>
+          <p className="lead">Your collection is listed in Explore{d.campaign_opt_in ? ' and competing in the current Revival' : ''}. Every NFT minted from it is a real Metaplex Core NFT on Solana Devnet.</p>
+          <div className="panel panel-pad"><dl className="kv"><dt>Collection URL</dt><dd className="mono">/collections/{launched.slug}</dd><dt>Content root</dt><dd className="mono">{shortAddr(launched.root, 12)}</dd><dt>Status</dt><dd>Listed</dd></dl></div>
           <Alert kind="warn">Keep your key backup file safe. You need it to sign future updates to this collection.</Alert>
           <div className="row"><Link to={`/collections/${launched.slug}`} className="btn btn-primary">View collection</Link><Link to={`/verify?c=${launched.slug}`} className="btn btn-secondary">Verify signature</Link></div>
         </div>
@@ -351,7 +351,7 @@ export default function Launch() {
               <Field id="price" label="Mint price" error={err('mint_price_sol')}><div className="input-group"><input id="price" className="input num" inputMode="decimal" value={d.mint_price_sol} onChange={(e) => set('mint_price_sol', e.target.value.replace(',', '.'))} {...inv('mint_price_sol')} /><span className="addon">SOL</span></div></Field>
               <Field id="supply" label="Supply" error={err('supply')}><input id="supply" className="input num" inputMode="numeric" value={d.supply} onChange={(e) => set('supply', e.target.value.replace(/\D/g, ''))} {...inv('supply')} /></Field>
               <Field id="limit" label="Limit per wallet" error={err('per_wallet_limit')}><input id="limit" className="input num" inputMode="numeric" value={d.per_wallet_limit} onChange={(e) => set('per_wallet_limit', e.target.value.replace(/\D/g, ''))} {...inv('per_wallet_limit')} /></Field>
-              <Field id="start" label="Mint opens" hint="In your local time zone." error={err('mint_start')}><input id="start" type="datetime-local" className="input" value={d.mint_start} onChange={(e) => set('mint_start', e.target.value)} {...inv('mint_start')} /></Field>
+              <Field id="start" label="Mint opens" hint="Your local time. Leave as now to open minting right after launch." error={err('mint_start')}><input id="start" type="datetime-local" className="input" value={d.mint_start} onChange={(e) => set('mint_start', e.target.value)} {...inv('mint_start')} /></Field>
               <div className="full"><Field id="treasury" label="Treasury wallet" hint="Optional. Mint payments go here. Defaults to your creator wallet." error={err('treasury_wallet')}><input id="treasury" className="input mono" value={d.treasury_wallet} onChange={(e) => set('treasury_wallet', e.target.value.trim())} placeholder="Solana address" {...inv('treasury_wallet')} /></Field></div>
               <div className="full panel panel-pad stack-sm">
                 <label className="check"><input type="checkbox" checked={d.campaign_opt_in} onChange={(e) => set('campaign_opt_in', e.target.checked)} />
@@ -417,7 +417,7 @@ export default function Launch() {
                   </tbody>
                 </table></div>
               </div>
-              <p className="small muted">After launch, the collection page is live immediately and listed after review. Changing signed details later requires a new signature.</p>
+              <p className="small muted">After launch, the collection is listed immediately. Changing signed details later requires a new signature.</p>
               {submitErr && <Alert kind="err">{submitErr}</Alert>}
             </div>
           )}

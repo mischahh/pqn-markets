@@ -1,8 +1,10 @@
-// Confirms a mint payment on Solana Devnet before recording it.
-// The transaction must pay the collection treasury and the platform fee from the minting wallet.
+// Confirms a mint on Solana Devnet before recording it. The transaction must pay
+// the collection treasury and the platform fee from the minting wallet and create
+// one Metaplex Core NFT per unit.
 import { createClient, base58, cors, json } from '../_shared/deps.ts';
 
 const RPC = 'https://api.devnet.solana.com';
+const CORE = 'CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d';
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function getTx(signature: string) {
@@ -26,7 +28,9 @@ Deno.serve(async (req) => {
   const { slug, signature, wallet } = body ?? {};
   const quantity = Number(body?.quantity);
   try { if (base58.decode(wallet).length !== 32 || base58.decode(signature).length !== 64) throw 0; } catch { return json({ error: 'Invalid wallet or signature' }, 422); }
-  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 100) return json({ error: 'Invalid quantity' }, 422);
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 3) return json({ error: 'Invalid quantity' }, 422);
+  const assets: string[] = Array.isArray(body?.assets) ? body.assets : [];
+  try { if (assets.length !== quantity || assets.some((a) => base58.decode(a).length !== 32)) throw 0; } catch { return json({ error: 'Invalid NFT asset list' }, 422); }
 
   const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
   const { data: c } = await db.from('pqn_collections_v').select('*').eq('slug', slug).maybeSingle();
@@ -53,13 +57,20 @@ Deno.serve(async (req) => {
   if (!paid(c.treasury_wallet, priceLamports)) return json({ error: 'Payment to the collection treasury does not match.' }, 422);
   if (!paid(s.platform_wallet, feeLamports)) return json({ error: 'Platform fee payment does not match.' }, 422);
 
+  // Every claimed NFT must be a Metaplex Core asset created in this transaction.
+  const keys = (tx.transaction.message.accountKeys ?? []).map((k: any) => k.pubkey);
+  const coreCreates = (tx.transaction.message.instructions ?? []).filter((ix: any) => ix.programId === CORE);
+  if (coreCreates.length !== quantity || !assets.every((a) => keys.includes(a) && signers.includes(a))) {
+    return json({ error: 'The transaction did not create the expected NFTs.' }, 422);
+  }
+
   const { data, error } = await db.rpc('pqn_record_mint', {
     p_collection_id: c.id, p_wallet: wallet, p_quantity: quantity,
-    p_amount_sol: priceLamports / 1e9, p_fee_sol: feeLamports / 1e9, p_tx: signature,
+    p_amount_sol: priceLamports / 1e9, p_fee_sol: feeLamports / 1e9, p_tx: signature, p_assets: assets,
   });
   if (error) {
     const msg = error.message.includes('duplicate_tx') ? 'This transaction was already recorded.' : error.message.includes('exceeds_supply') ? 'Not enough supply left.' : error.message;
     return json({ error: msg }, 409);
   }
-  return json({ ok: true, ...data, signature });
+  return json({ ok: true, ...data, signature, assets });
 });

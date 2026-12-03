@@ -9,6 +9,8 @@ export interface InjectedProvider {
   disconnect(): Promise<void>;
   signMessage(msg: Uint8Array, display?: string): Promise<{ signature: Uint8Array } | Uint8Array>;
   signAndSendTransaction(tx: unknown): Promise<{ signature: string }>;
+  signTransaction?(tx: any): Promise<any>;
+  signAllTransactions?(txs: any[]): Promise<any[]>;
   on?(ev: string, cb: (...a: any[]) => void): void;
   off?(ev: string, cb: (...a: any[]) => void): void;
 }

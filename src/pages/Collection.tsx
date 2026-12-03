@@ -10,10 +10,10 @@ import { External, Shield, Signed } from '../components/Icons';
 import { date, dateTime, int, progress, shortAddr, sol } from '../lib/format';
 import { explorerAddr, explorerTx } from '../config';
 import { useWallet } from '../lib/wallet';
-import { sendMintPayment } from '../lib/mint';
+import { mintNfts, MAX_PER_TX } from '../lib/mint';
 import type { Collection } from '../lib/types';
 
-const NETWORK_FEE = 0.00001;
+const NETWORK_FEE = 0.003; // NFT account rent + signature fees, per NFT (approx.)
 
 function CopyText({ text, short = 6 }: { text: string; short?: number }) {
   const [done, setDone] = useState(false);
@@ -31,15 +31,16 @@ function MintPanel({ c, onMinted }: { c: Collection; onMinted: () => void }) {
   const w = useWallet();
   const settings = useQuery('settings', getSettings);
   const remainingSupply = c.supply - c.minted;
-  const max = Math.max(1, Math.min(c.per_wallet_limit, remainingSupply, 10));
+  const max = Math.max(1, Math.min(c.per_wallet_limit, remainingSupply, MAX_PER_TX));
   const [qty, setQty] = useState(1);
   const [phase, setPhase] = useState<Phase>('idle');
   const [err, setErr] = useState<string | null>(null);
   const [sig, setSig] = useState<string | null>(null);
+  const [assets, setAssets] = useState<string[]>([]);
   const feeBps = Number(settings.data?.platform_fee_bps ?? 250);
   const subtotal = c.mint_price_sol * qty;
   const fee = Math.floor(Math.round(c.mint_price_sol * 1e9) * qty * feeBps / 10000) / 1e9;
-  const total = subtotal + fee + NETWORK_FEE;
+  const total = subtotal + fee + NETWORK_FEE * qty;
   const p = progress(c.minted, c.supply);
   const busy = phase === 'paying' || phase === 'confirming';
 
@@ -49,12 +50,14 @@ function MintPanel({ c, onMinted }: { c: Collection; onMinted: () => void }) {
     if (!provider || !settings.data?.platform_wallet) { setErr('Wallet or platform settings unavailable. Reload and try again.'); setPhase('error'); return; }
     setErr(null); setSig(null); setPhase('paying');
     try {
-      const signature = await sendMintPayment({
+      const fresh = await getCollection(c.slug);
+      const { signature, assets: created } = await mintNfts({
         provider, wallet: w.address, treasury: c.treasury_wallet, platform: settings.data.platform_wallet,
         priceLamports: Math.round(c.mint_price_sol * 1e9) * qty, feeLamports: Math.round(fee * 1e9),
+        slug: c.slug, name: c.name, startNumber: (fresh?.minted ?? c.minted) + 1, quantity: qty,
       });
-      setSig(signature); setPhase('confirming');
-      await invokeFunction('pqn-confirm-mint', { slug: c.slug, quantity: qty, signature, wallet: w.address });
+      setSig(signature); setAssets(created); setPhase('confirming');
+      await invokeFunction('pqn-confirm-mint', { slug: c.slug, quantity: qty, signature, wallet: w.address, assets: created });
       setPhase('done');
       invalidate('collections'); invalidate('board:'); invalidate('campaign');
       onMinted();
@@ -93,7 +96,7 @@ function MintPanel({ c, onMinted }: { c: Collection; onMinted: () => void }) {
           <div className="cost num">
             <div><span className="muted">{qty} × {sol(c.mint_price_sol)} SOL</span><span>{sol(subtotal, 4)} SOL</span></div>
             <div><span className="muted">Platform fee ({feeBps / 100}%)</span><span>{sol(fee, 4)} SOL</span></div>
-            <div><span className="muted">Network fee (est.)</span><span>~{NETWORK_FEE} SOL</span></div>
+            <div><span className="muted">NFT account and network fee (est.)</span><span>~{sol(NETWORK_FEE * qty, 4)} SOL</span></div>
             <div className="total"><span>Total</span><span>{sol(total, 4)} SOL</span></div>
           </div>
           <button className="btn btn-primary btn-lg btn-block" onClick={mint} disabled={busy}>
@@ -101,11 +104,11 @@ function MintPanel({ c, onMinted }: { c: Collection; onMinted: () => void }) {
             {!w.address ? 'Connect wallet to mint' : phase === 'paying' ? 'Confirm in your wallet…' : phase === 'confirming' ? 'Confirming on Devnet…' : `Mint ${qty}`}
           </button>
           <div aria-live="polite">
-            {phase === 'done' && sig && <Alert kind="ok">Minted {qty} from {c.name}. <a href={explorerTx(sig)} target="_blank" rel="noreferrer">View on Solana Explorer</a></Alert>}
+            {phase === 'done' && sig && <Alert kind="ok">Minted {qty} NFT{qty > 1 ? 's' : ''} from {c.name} to your wallet. {assets.map((a, i) => <span key={a}><a href={explorerAddr(a)} target="_blank" rel="noreferrer">NFT {i + 1}</a> · </span>)}<a href={explorerTx(sig)} target="_blank" rel="noreferrer">Transaction</a></Alert>}
             {phase === 'confirming' && sig && <Alert>Payment sent. Recording your mint… <a href={explorerTx(sig)} target="_blank" rel="noreferrer">Transaction</a></Alert>}
             {phase === 'error' && err && <Alert kind="err">{err}{sig && <> <a href={explorerTx(sig)} target="_blank" rel="noreferrer">Transaction</a></>}</Alert>}
           </div>
-          <p className="xs muted">Limit {c.per_wallet_limit} per wallet. Payments go to the collection treasury on Solana Devnet.</p>
+          <p className="xs muted">Up to {MAX_PER_TX} per transaction, {c.per_wallet_limit} per wallet. Each NFT is a Metaplex Core asset sent to your wallet on Solana Devnet. In Phantom, turn on Testnet mode to see it.</p>
         </>
       ) : c.review_status === 'pending' ? (
         <Alert kind="warn">This collection is waiting for review. Minting opens once it is listed.</Alert>
