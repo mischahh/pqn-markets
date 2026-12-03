@@ -23,6 +23,7 @@ Deno.serve(async (req) => {
   }
   const base = `${Deno.env.get('SUPABASE_URL')}/functions/v1/pqn-metadata`;
   const image = c.cover_url || `${base}?c=${slug}&n=${n}&img=1`;
+  const type = !c.cover_url ? 'image/svg+xml' : c.cover_url.endsWith('.webp') ? 'image/webp' : c.cover_url.endsWith('.jpg') ? 'image/jpeg' : 'image/png';
   const meta = {
     name: `${c.name} #${n}`,
     symbol: c.symbol,
@@ -32,11 +33,10 @@ Deno.serve(async (req) => {
     attributes: [
       { trait_type: 'Collection', value: c.name },
       { trait_type: 'Edition', value: n },
-      { trait_type: 'Composition', value: c.art_style },
       ...(c.content_root ? [{ trait_type: 'PQ Signed', value: 'ML-DSA-65' }] : []),
     ],
     properties: {
-      files: [{ uri: image, type: c.cover_url ? 'image/png' : 'image/svg+xml' }],
+      files: [{ uri: image, type }],
       category: 'image',
       creators: [{ address: c.creator_wallet, share: 100 }],
       pqn: { content_root: c.content_root, key_fingerprint: c.pq_key_fingerprint },
