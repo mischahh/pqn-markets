@@ -74,7 +74,7 @@ export function Header() {
   return (
     <>
       <div className="notice-bar">
-        <div className="container"><span className="dot" />Preview on Solana Devnet. Listings marked Demo are sample data. <Link to="/docs#devnet-preview">Learn more</Link></div>
+        <div className="container"><span className="dot" />Preview on Solana Devnet.<span className="notice-extra"> Listings marked Demo are sample data.</span> <Link to="/docs#devnet-preview">Learn more</Link></div>
       </div>
       <header className={`site-header ${scrolled || mobile ? 'scrolled' : ''}`}>
         <div className="container">

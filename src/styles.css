@@ -462,3 +462,14 @@ p { margin: 0; }
   .col-aside-mobile { display: block; }
   .desktop-only-mint { display: none; }
 }
+
+/* Polish */
+.field { align-content: start; }
+.col-hero-art { max-height: none; width: 100%; }
+.campaign-card .cc-foot .link { white-space: nowrap; }
+.notice-extra { display: inline; }
+@media (max-width: 560px) {
+  .notice-extra { display: none; }
+  .campaign-card .cc-foot > span:first-child { display: none; }
+  .campaign-card .cc-foot { justify-content: flex-end; }
+}
