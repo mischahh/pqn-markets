@@ -4,7 +4,7 @@
 import { createClient } from '../_shared/deps.ts';
 import { artSvgDocument } from '../_shared/artSvg.js';
 
-const SITE = 'https://www.pqn-market.xyz';
+const SITE = 'https://pqn-market.xyz';
 const headers = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=300' };
 
 Deno.serve(async (req) => {
