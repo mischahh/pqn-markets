@@ -1,0 +1,18 @@
+import type { SVGProps } from 'react';
+type P = SVGProps<SVGSVGElement>;
+const base = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, viewBox: '0 0 16 16', width: 16, height: 16 };
+export const Check = (p: P) => <svg {...base} {...p}><path d="M3 8.5l3 3 7-7" /></svg>;
+export const Cross = (p: P) => <svg {...base} {...p}><path d="M4 4l8 8M12 4l-8 8" /></svg>;
+export const Minus = (p: P) => <svg {...base} {...p}><path d="M4 8h8" /></svg>;
+export const Chevron = (p: P) => <svg {...base} viewBox="0 0 10 10" width={10} height={10} {...p}><path d="M1.5 3.5L5 7l3.5-3.5" /></svg>;
+export const Arrow = (p: P) => <svg {...base} {...p}><path d="M3 8h10M9 4l4 4-4 4" /></svg>;
+export const External = (p: P) => <svg {...base} {...p}><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" /></svg>;
+export const Search = (p: P) => <svg {...base} {...p}><circle cx="7" cy="7" r="4.5" /><path d="M10.5 10.5L14 14" /></svg>;
+export const Menu = (p: P) => <svg {...base} width={20} height={20} viewBox="0 0 20 20" {...p}><path d="M3 6h14M3 10h14M3 14h14" /></svg>;
+export const Close = (p: P) => <svg {...base} width={20} height={20} viewBox="0 0 20 20" {...p}><path d="M5 5l10 10M15 5L5 15" /></svg>;
+export const WalletIcon = (p: P) => <svg {...base} width={18} height={18} viewBox="0 0 18 18" {...p}><rect x="2" y="4" width="14" height="11" rx="2" /><path d="M12 9.5h2M2 7h14" /></svg>;
+export const Info = (p: P) => <svg {...base} {...p}><circle cx="8" cy="8" r="6" /><path d="M8 7v4M8 5v.01" /></svg>;
+export const Warn = (p: P) => <svg {...base} {...p}><path d="M8 2l6.5 11.5h-13L8 2zM8 6.5v3M8 11.5v.01" /></svg>;
+export const Signed = (p: P) => <svg {...base} {...p}><path d="M2.5 11.5c2-1 3-5 4.5-5S7 11 9 11s2-3 4.5-3" /><path d="M2.5 14h11" /></svg>;
+export const Shield = (p: P) => <svg {...base} {...p}><path d="M8 1.8l5 2v4c0 3-2.2 5.3-5 6.4-2.8-1.1-5-3.4-5-6.4v-4l5-2z" /><path d="M5.8 8.2l1.6 1.6 3-3" /></svg>;
+export const Copy = (p: P) => <svg {...base} width={13} height={13} {...p}><rect x="5" y="5" width="8" height="8" rx="1.5" /><path d="M3 11V4a1 1 0 0 1 1-1h7" /></svg>;
