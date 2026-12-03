@@ -186,7 +186,7 @@ export default function Home() {
         <div className="container hero-grid">
           <div>
             <span className="eyebrow">Post-Quantum NFT Launchpad</span>
-            <h1 className="display">Mint NFTs that<br />survive Q-Day.</h1>
+            <h1 className="display">Mint NFTs that<br />survive <span style={{ whiteSpace: 'nowrap' }}>Q‑Day.</span></h1>
             <p className="lead">Launch NFT collections on Solana with verifiable provenance. Join community campaigns funded by platform revenue.</p>
             <div className="hero-actions">
               <Link to="/launch" className="btn btn-primary btn-lg">Launch a collection</Link>
