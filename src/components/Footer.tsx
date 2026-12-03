@@ -1,3 +1,4 @@
+import { TowerMark } from './Logo';
 import { Link } from 'react-router-dom';
 import { OFFICIAL_SOCIALS } from '../config';
 
@@ -7,7 +8,7 @@ export function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="stack-sm">
-            <Link to="/" className="wordmark"><b>PQN</b><span>Markets</span></Link>
+            <Link to="/" className="wordmark"><TowerMark className="wordmark-icon" /><b>PQN</b><span>Markets</span></Link>
             <p className="small muted" style={{ maxWidth: 300 }}>The Post-Quantum NFT Launchpad on Solana.</p>
           </div>
           <div>

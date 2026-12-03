@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { TowerMark } from './Logo';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Chevron, Close, Menu, WalletIcon } from './Icons';
 import { useWallet } from '../lib/wallet';
@@ -78,7 +79,7 @@ export function Header() {
       </div>
       <header className={`site-header ${scrolled || mobile ? 'scrolled' : ''}`}>
         <div className="container">
-          <Link to="/" className="wordmark" aria-label="PQN Markets home"><b>PQN</b><span>Markets</span></Link>
+          <Link to="/" className="wordmark" aria-label="PQN Markets home"><TowerMark className="wordmark-icon" /><b>PQN</b><span>Markets</span></Link>
           <nav className="main-nav" aria-label="Main">
             {PRIMARY.map((n) => <NavLink key={n.to} to={n.to} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>{n.label}</NavLink>)}
             <div className="dropdown" ref={moreRef}>

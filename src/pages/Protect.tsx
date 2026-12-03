@@ -28,8 +28,8 @@ export default function Protect() {
               ['Requires an enforcing transfer program', false, true],
             ].map(([l, a, b]) => (
               <tr key={l as string}><td>{l}</td>
-                <td>{a ? <Check style={{ color: 'var(--accent)' }} /> : <Cross style={{ color: 'var(--faint)' }} />}</td>
-                <td>{b ? <Check style={{ color: 'var(--accent)' }} /> : <Cross style={{ color: 'var(--faint)' }} />}</td></tr>
+                <td>{a ? <Check style={{ color: 'var(--ok-text)' }} /> : <Cross style={{ color: 'var(--faint)' }} />}</td>
+                <td>{b ? <Check style={{ color: 'var(--ok-text)' }} /> : <Cross style={{ color: 'var(--faint)' }} />}</td></tr>
             ))}
           </tbody>
         </table>

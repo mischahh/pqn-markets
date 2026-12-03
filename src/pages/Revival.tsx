@@ -8,6 +8,7 @@ import { DemoBadge } from '../components/Badges';
 import { Empty, ErrorState, Skel } from '../components/States';
 import { date, int, sol } from '../lib/format';
 import { explorerTx } from '../config';
+import { NightScene } from '../components/NightScene';
 
 export default function Revival() {
   const camp = useQuery('campaign:featured', getFeaturedCampaign);
@@ -20,7 +21,8 @@ export default function Revival() {
 
   return (
     <>
-      <section className="dark" style={{ padding: 'clamp(48px, 7vw, 96px) 0' }}>
+      <section className="dark scene-head">
+        <NightScene />
         <div className="container stack-lg">
           <span className="eyebrow">The NFT Revival</span>
           {camp.error ? <ErrorState error={camp.error} onRetry={camp.reload} /> : !c ? (camp.loading ? <Skel h={80} /> : <p className="lead">No campaign is scheduled yet.</p>) : (
@@ -35,7 +37,7 @@ export default function Revival() {
               <div className="three-col" style={{ borderTop: '1px solid var(--dark-line)', paddingTop: 28 }}>
                 <div><div className="stat-label">Campaign pool</div><div className="stat-value num" style={{ fontSize: 44 }}>{sol(c.pool_sol, 2)}<small>SOL</small></div><p className="xs muted mt-8">Grows with every platform fee during the campaign.</p></div>
                 <div><div className="stat-label">{c.status === 'active' ? 'Ends in' : c.status === 'upcoming' ? 'Starts' : 'Ended'}</div><div className="stat-value" style={{ fontSize: 32, marginTop: 6 }}>{c.status === 'active' ? <Countdown to={c.ends_at} /> : date(c.status === 'upcoming' ? c.starts_at : c.ends_at)}</div>
-                  <div className="progress mt-16" style={{ background: 'var(--dark-line)' }}><span style={{ width: `${elapsed * 100}%`, background: '#9FD0B5' }} /></div>
+                  <div className="progress mt-16" style={{ background: 'var(--dark-line)' }}><span style={{ width: `${elapsed * 100}%`, background: 'var(--accent)' }} /></div>
                   <p className="xs muted mt-8">{date(c.starts_at)} – {date(c.ends_at)}</p></div>
                 <div><div className="stat-label">Collections competing</div><div className="stat-value num" style={{ fontSize: 44 }}>{c.entry_count}</div></div>
               </div>

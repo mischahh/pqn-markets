@@ -14,7 +14,7 @@ export function WalletPicker() {
   }, [w.pickerOpen, w]);
   if (!w.pickerOpen) return null;
   return (
-    <div style={{ position: 'fixed', inset: 0, background: 'rgba(23,25,23,.32)', zIndex: 60, display: 'grid', placeItems: 'center', padding: 16 }} onMouseDown={(e) => { if (e.target === e.currentTarget) w.closePicker(); }}>
+    <div style={{ position: 'fixed', inset: 0, background: 'rgba(3,8,13,.66)', zIndex: 60, display: 'grid', placeItems: 'center', padding: 16 }} onMouseDown={(e) => { if (e.target === e.currentTarget) w.closePicker(); }}>
       <div ref={ref} role="dialog" aria-modal="true" aria-labelledby="wp-title" className="panel fade-in" style={{ width: '100%', maxWidth: 400, boxShadow: 'var(--shadow-float)' }}>
         <div className="panel-head">
           <h2 id="wp-title" className="h4">Connect a wallet</h2>

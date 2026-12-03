@@ -8,6 +8,8 @@ import { Empty, ErrorState, Skel } from '../components/States';
 import { AllocationBar } from '../components/AllocationBar';
 import { Check, Cross, Shield, Signed } from '../components/Icons';
 import { date } from '../lib/format';
+import { NightScene } from '../components/NightScene';
+import { TowerMark } from '../components/Logo';
 import type { Collection } from '../lib/types';
 
 type Tab = 'minting' | 'upcoming' | 'trending';
@@ -68,8 +70,9 @@ function Collections() {
 function Revival() {
   const { camp, board } = useFeatured();
   return (
-    <section className="dark section" aria-labelledby="revival-h">
-      <div className="container">
+    <section className="dark section" aria-labelledby="revival-h" style={{ position: 'relative', overflow: 'hidden' }}>
+      <TowerMark className="revival-tower" />
+      <div className="container" style={{ position: 'relative' }}>
         <div className="revival-grid">
           <div className="stack-lg">
             <span className="eyebrow">The NFT Revival</span>
@@ -107,9 +110,9 @@ function Security() {
             <div className="stack-sm">
               <span className="label-sm">What it proves</span>
               <ul>
-                <li><Check style={{ color: 'var(--accent)' }} />The creator’s wallet authorised an ML-DSA-65 key.</li>
-                <li><Check style={{ color: 'var(--accent)' }} />That key signed the name, supply, price and artwork you see.</li>
-                <li><Check style={{ color: 'var(--accent)' }} />Anyone can re-check it in the browser, without trusting us.</li>
+                <li><Check style={{ color: 'var(--ok-text)' }} />The creator’s wallet authorised an ML-DSA-65 key.</li>
+                <li><Check style={{ color: 'var(--ok-text)' }} />That key signed the name, supply, price and artwork you see.</li>
+                <li><Check style={{ color: 'var(--ok-text)' }} />Anyone can re-check it in the browser, without trusting us.</li>
               </ul>
             </div>
             <div className="stack-sm">
@@ -123,9 +126,9 @@ function Security() {
             <div className="stack-sm">
               <span className="label-sm">What it adds</span>
               <ul>
-                <li><Check style={{ color: 'var(--accent)' }} />Transfers must carry a valid post-quantum authorization.</li>
-                <li><Check style={{ color: 'var(--accent)' }} />Enforced by the collection’s transfer program, not by this website.</li>
-                <li><Check style={{ color: 'var(--accent)' }} />Shown only when the enforcing program is on record.</li>
+                <li><Check style={{ color: 'var(--ok-text)' }} />Transfers must carry a valid post-quantum authorization.</li>
+                <li><Check style={{ color: 'var(--ok-text)' }} />Enforced by the collection’s transfer program, not by this website.</li>
+                <li><Check style={{ color: 'var(--ok-text)' }} />Shown only when the enforcing program is on record.</li>
               </ul>
             </div>
             <div className="stack-sm">
@@ -179,6 +182,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
+        <NightScene />
         <div className="container hero-grid">
           <div>
             <span className="eyebrow">Post-Quantum NFT Launchpad</span>
@@ -192,8 +196,7 @@ export default function Home() {
           <HeroCampaign />
         </div>
       </section>
-      <div className="container"><hr className="rule" /></div>
-      <Collections />
+            <Collections />
       <Revival />
       <Security />
       <Revenue />
