@@ -108,7 +108,7 @@ function MintPanel({ c, onMinted }: { c: Collection; onMinted: () => void }) {
             {phase === 'confirming' && sig && <Alert>Payment sent. Recording your mint… <a href={explorerTx(sig)} target="_blank" rel="noreferrer">Transaction</a></Alert>}
             {phase === 'error' && err && <Alert kind="err">{err}{sig && <> <a href={explorerTx(sig)} target="_blank" rel="noreferrer">Transaction</a></>}</Alert>}
           </div>
-          <p className="xs muted">Up to {MAX_PER_TX} per transaction, {c.per_wallet_limit} per wallet. Each NFT is a Metaplex Core asset sent straight to your wallet. Network: Solana Devnet.</p>
+          <p className="xs muted">Up to {MAX_PER_TX} per transaction, {c.per_wallet_limit} per wallet. Each NFT is a Metaplex Core asset sent straight to your wallet.</p>
         </>
       ) : c.review_status === 'pending' ? (
         <Alert kind="warn">This collection is waiting for review. Minting opens once it is listed.</Alert>

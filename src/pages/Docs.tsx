@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 
 const TOC = [
   ['overview', 'Overview'], ['security-model', 'Security model'], ['pq-signed', 'PQ Signed'], ['pq-protected', 'PQ Protected'],
-  ['revival', 'The NFT Revival'], ['revenue', 'Revenue allocation'], ['launching', 'Launching'], ['network', 'Network'],
+  ['revival', 'The NFT Revival'], ['revenue', 'Revenue allocation'], ['launching', 'Launching'],
 ];
 
 export default function Docs() {
@@ -70,10 +70,6 @@ export default function Docs() {
           <section id="launching">
             <h2>Launching</h2>
             <p>The launch flow has five steps: collection details, artwork and metadata, mint settings, identity and signing, review. Inputs are saved in your browser until you launch. New launches are reachable by link immediately and appear in Explore once reviewed.</p>
-          </section>
-          <section id="network">
-            <h2>Network</h2>
-            <p>PQN Markets runs on Solana Devnet. Set your wallet’s network to Devnet to launch and mint. SOL for Devnet is available from the official faucet at faucet.solana.com.</p>
           </section>
         </article>
       </div>

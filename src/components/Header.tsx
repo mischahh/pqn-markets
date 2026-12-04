@@ -45,7 +45,7 @@ export function WalletButton({ compact = false }: { compact?: boolean }) {
       {open && (
         <div className="menu-pop right" role="menu">
           <div style={{ padding: '10px 12px' }}>
-            <div className="xs muted">{w.walletName} · Solana Devnet</div>
+            <div className="xs muted">{w.walletName}</div>
             <div className="mono xs" style={{ marginTop: 4 }}>{w.address}</div>
           </div>
           <button className="menu-item" role="menuitem" onClick={() => { navigator.clipboard?.writeText(w.address!); setOpen(false); }}><strong>Copy address</strong></button>
